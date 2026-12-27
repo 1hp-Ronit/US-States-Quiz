@@ -7,13 +7,16 @@ cd States_Quiz
 python3 main.py
 ```
 
+The opening card explains the game; type a state name and press Enter, or just start typing. The header tracks your score, misses and progress, the footer tells you whether a guess landed, and the game ends with a summary once all 50 states are on the map. Esc quits at any point.
+
 | File | Role |
 | --- | --- |
-| `main.py` | the turtle screen and the input loop |
-| `answer.py` | the `Answer` turtle: checks a guess against the CSV, writes it at the state's x/y, prints the closing message |
+| `main.py` | the turtle screen, the header and footer, and the keyboard input |
+| `answer.py` | the `Answer` turtle: checks a guess against the CSV, writes it at the state's x/y |
+| `theme.py` | the palette, font choice and the drawing helpers both files use |
 | `blank_states_img.gif` | the map |
 | `50_states.csv` | state names with x/y label positions |
 
 Needs `pandas` and Tkinter. Run it from `States_Quiz/`, since the map is loaded by relative path.
 
-Two things to know before playing: the loop condition is `score < 51`, so after all 50 states it keeps asking for another name - close the window when you are done. And guesses are matched exactly after `.title()`, so spelling counts.
+Guesses are matched exactly after `.title()`, so spelling counts: `new york` works, `newyork` does not.
