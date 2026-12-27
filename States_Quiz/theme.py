@@ -17,6 +17,7 @@ CORRECT = "#0F6B3F"
 WRONG = "#B3402F"
 WARN = "#9A6A12"
 ACCENT = "#B4531F"
+LEADER = "#5E8A99"
 
 _SANS = ("Inter", "Segoe UI", "Helvetica Neue", "Avenir Next", "Helvetica",
          "DejaVu Sans", "Liberation Sans", "Arial")
@@ -71,6 +72,23 @@ def text(pen, x, y, message, font, color, anchor="center"):
     pen.goto(x, y)
     pen.color(color)
     pen.write(message, align=align, font=font)
+
+
+def leader(pen, x0, y0, x1, y1, color, gap=24):
+    """Hairline from a state's point towards its label, stopping short of it."""
+    dx, dy = x1 - x0, y1 - y0
+    dist = (dx * dx + dy * dy) ** 0.5
+    if dist <= gap:
+        return
+    stop = (dist - gap) / dist
+    pen.penup()
+    pen.goto(x0, y0)
+    pen.dot(2, color)
+    pen.color(color)
+    pen.pensize(1)
+    pen.pendown()
+    pen.goto(x0 + dx * stop, y0 + dy * stop)
+    pen.penup()
 
 
 def rule(pen, x1, x2, y, color, width=1):

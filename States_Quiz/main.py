@@ -17,7 +17,7 @@ HEADER_LEFT = -400
 HEADER_RIGHT = 400
 PROGRESS_Y = 286
 FEEDBACK_Y = -270
-FIELD_Y = -304
+FIELD_Y = -296
 FIELD_W, FIELD_H = 400, 40
 
 FEEDBACK = {
@@ -28,6 +28,7 @@ FEEDBACK = {
 }
 
 CARD_W, CARD_H = 560, 300
+END_W, END_H = 640, 72
 
 
 class Game:
@@ -88,8 +89,6 @@ class Game:
         theme.text(pen, HEADER_RIGHT, 268, "MISSES 0",
                    theme.mono(8), theme.MUTED, "e")
         theme.rule(pen, HEADER_LEFT, HEADER_RIGHT, PROGRESS_Y, theme.TRACK, 2)
-        theme.text(pen, HEADER_LEFT, FIELD_Y, "ENTER SUBMITS",
-                   theme.mono(8), theme.MUTED, "w")
         theme.text(pen, HEADER_RIGHT, FIELD_Y, "ESC QUITS",
                    theme.mono(8), theme.MUTED, "e")
 
@@ -156,19 +155,22 @@ class Game:
                    theme.mono(10, "bold"), theme.ACCENT)
         self.screen.update()
 
-    def _draw_end_card(self):
-        self._card_shell()
+    def _draw_end_bar(self):
+        """The ending sits in the footer, so the finished map stays visible."""
         pen = self.card
-        theme.text(pen, 0, 82, "ALL 50 STATES", theme.sans(30, "bold"), theme.INK)
-        theme.rule(pen, -70, 70, 50, theme.INK, 1)
+        pen.clear()
+        theme.panel(pen, 0, FIELD_Y, END_W, END_H, 16,
+                    fill=theme.PAPER, outline=theme.INK, width=1)
         guesses = "guess" if self.guesses == 1 else "guesses"
         misses = "miss" if self.misses == 1 else "misses"
-        theme.text(pen, 0, 16, "Found in {} {}.".format(self.guesses, guesses),
-                   theme.sans(14), theme.INK)
-        theme.text(pen, 0, -14, "{} {}.".format(self.misses, misses),
+        theme.text(pen, -END_W / 2.0 + 26, FIELD_Y, "ALL 50 STATES",
+                   theme.sans(14, "bold"), theme.INK, "w")
+        theme.text(pen, 0, FIELD_Y,
+                   "Found in {} {} · {} {}".format(self.guesses, guesses,
+                                                   self.misses, misses),
                    theme.sans(11), theme.MUTED)
-        theme.text(pen, 0, -66, "PRESS ESC TO CLOSE",
-                   theme.mono(10, "bold"), theme.ACCENT)
+        theme.text(pen, END_W / 2.0 - 26, FIELD_Y, "PRESS ESC TO CLOSE",
+                   theme.mono(9, "bold"), theme.ACCENT, "e")
         self.screen.update()
 
     # -- input -----------------------------------------------------------
@@ -256,7 +258,7 @@ class Game:
         self.feedback = None
         self._draw_hud()
         self._draw_field()
-        self._draw_end_card()
+        self._draw_end_bar()
 
     def quit(self):
         self.screen.bye()
